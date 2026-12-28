@@ -317,7 +317,7 @@ function ok(d){
 }`;
 
 // ── ROW MAP ────────────────────────────────────────────────────────────────
-// ACTIVE rows a helper can register: Glass 2026-2027 + Poly 2026
+// ACTIVE rows a helper can register: Glass 2026-2027 (Poly 2026 closed Dec 2026)
 const ACTIVE_SEASON='2026-2027';
 const ROWS={
   // GLASS 2026-2027 — Phase 1 (planted Aug 31 2026)
@@ -340,7 +340,10 @@ const ROWS={
   6178:{v:'SAVIRA/KAISER',ph:'Phase 4',c:'#d4b84a'},
   // Phase 5 (planted Sep 5 2026)
   6320:{v:'AVALENTINO REI/KAISER',ph:'Phase 5',c:'#d4874a'},
-  // POLY 2026 crop (planted Feb 2026) — still active
+};
+
+// CLOSED: Poly 2026 crop (planted Feb 2026, finished Dec 2026) — reference only, not registrable.
+const ROWS_POLY26={
   5043:{v:'RIBOSKI/KAISER',ph:'Poly North',c:'#9b7de8'},
   5044:{v:'MACAPULE/KAISER',ph:'Poly North',c:'#9b7de8'},
   5122:{v:'DRTH 5069/KAISER',ph:'Poly North',c:'#9b7de8'},
@@ -456,7 +459,7 @@ function onRow(val){
     document.getElementById('btn-reg').disabled=false;
   }else{
     curRow=null;inp.className='row-inp bad';hint.style.color='var(--danger)';
-    hint.textContent=ROWS_PREV[r]?('✗ Row '+r+' era de la season 2025-2026 ('+ROWS_PREV[r].v+') — ya no está activo'):('✗ Row '+r+' no registrado');
+    hint.textContent=ROWS_POLY26[r]?('✗ Row '+r+' era del Poly 2026 ('+ROWS_POLY26[r].v+') — cultivo terminado'):ROWS_PREV[r]?('✗ Row '+r+' era de la season 2025-2026 ('+ROWS_PREV[r].v+') — ya no está activo'):('✗ Row '+r+' no registrado');
     resetVC();document.getElementById('btn-reg').disabled=true;
   }
 }
